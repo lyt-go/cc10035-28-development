@@ -20,6 +20,7 @@ from app.services.edge_cache import EdgeCacheService
 from app.services.tag_binding import TagBindingService
 from app.services.data_stream import DataStreamService
 from app.services.aggregate_sink import AggregateSinkService
+from app.services.inbound_approval import InboundApprovalService, inbound_service
 
 SERVICES: dict[str, BaseModuleService] = {
     "device_registry": DeviceRegistryService(),
@@ -40,6 +41,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "tag_binding": TagBindingService(),
     "data_stream": DataStreamService(),
     "aggregate_sink": AggregateSinkService(),
+    # 入站核准服务持有自身状态，注册同一单例以保证通用路由与专属路由数据一致。
+    "inbound_approval": inbound_service,
 }
 
 
